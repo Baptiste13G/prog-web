@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head> 
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="tp7.2.2.css">
+        <script src="tp7.2.js"></script>
+    </head>
+    <body>
+        <h1>Citronault 325</h1>
+        <h2>Votre voiture à la carte</h2>
+        <hr>
+        <form id="formulaire"> 
+            <h3>Motorisation</h3> 
+            <select id="moteur">
+                <option value="essence 1.2">essence 1.2</option>
+                <option value="essence 1.6">essence 1.6 +2000$</option>
+                <option value="DCI">DCI +3000$</option>
+            </select>
+            <br>
+            <h3>Type de voiture</h3>
+            <br>
+            <input type="radio" id="type3" name="type" value="3"> 3 portes
+            <input type="radio" id="type5" name="type" value="5"> 5 portes + 1000$
+            <br>
+            <h3>Options</h3>
+            <input type="checkbox" id="op1" value="clim"> Climatisation +2000$ <br>
+            <input type="checkbox" id="op2" value="metal"> Peinture métalisée +300$ <br>
+            <input type="checkbox" id="op3" value="cd"> Auto-radio CD +100$ <br>
+            <button type="submit" id="btn">Valider</button>
+        </form>
+        <hr>
+        <br>
+        <p>Total = <span id="total">16400</span> $</p>
+
+    </body>
+</html>

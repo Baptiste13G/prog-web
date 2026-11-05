@@ -20,4 +20,4 @@ var myMain = function(){
 
 };
 
-document.addEventListener('DOMContentLoaded',myMain)
+document.addEventListener('DOMContentLoaded',myMain);
