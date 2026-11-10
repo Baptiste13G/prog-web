@@ -28,17 +28,17 @@ class ComplexeNM{
         return cn3;
     }
 
-    module(cn){
+    module(cn){ //O
         let resultat = Math.sqrt((Math.pow(cn.a,2)+(Math.pow(cn.b,2))));
         return resultat;
     }
 
-    conjugue(cn){
+    conjugue(cn){ //O
         let cn2 = new ComplexeNM(cn.a, -cn.b);
         return cn2;
     }
 
-    toString(cn){
+    toString(cn){ //O
         if(cn.b>0){
             const res= String(cn.a) + "+" + String(cn.b);
             return res
