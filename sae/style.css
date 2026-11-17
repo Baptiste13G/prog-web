@@ -1,0 +1,37 @@
+.board-grid {
+    display: inline-block;
+    background-color:midnightblue;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.board-ligne {
+    display: flex;
+}
+
+.board-ligne img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    margin: 4px;
+    border: 3px solid wheat;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.board-ligne img:hover {
+    border-color: wheat; 
+}
+
+body {
+    background-image: url('images/fond-body.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
