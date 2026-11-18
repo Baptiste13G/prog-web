@@ -21,12 +21,18 @@ Tile.prototype.flipTile = function(){ //retourne la tuile
 }
 
 function Board(){
-    this.tiles = []
-    this.reset()
+    this.tiles = [];
+    this.firstCard = null;
+    this.isLocked = false;
+    this.reset();
+    this.moves=0;
 }
 
-Board.prototype.reset = function() {
+Board.prototype.reset = function() { //reset le board
     this.tiles = [];
+    this.moves = 0;
+    this.firstCard = null;
+    this.isLocked = false;
     var randomId = Math.floor(Math.random() * 13) + 1;
         for (var i = 1; i <= 13; i++) {
         this.tiles.push(new Tile(i));
@@ -67,23 +73,82 @@ Board.prototype.getTile = function(x ,y){
     return this.tiles.find(tile => tile.x === Number(x) && tile.y === Number(y));
 };
 
+Board.prototype.selectTile = function(x, y) { //retourne la tuile, vérifie avec la deuxième, si c'est les mêmes on laisse sinon on enlève
+    if (this.isLocked) return;
+    
+    var courant = this.getTile(x, y);
+    if (!courant || courant.isRevealed) return;
+
+    courant.flipTile();
+
+    if (this.firstCard === null) {
+        this.firstCard = courant;
+    } 
+    else {
+        this.moves++;
+        this.isLocked = true;
+        var first = this.firstCard;
+        var second = courant;
+
+        if (first.id === second.id) {
+            this.firstCard = null;
+            this.isLocked = false;
+            if (this.checkWin()) {
+                alert("Bravo, tu as gagné en " + this.moves + " coups ! 🎉");
+            }
+        } else {
+            setTimeout(() => {
+                first.isRevealed = false;
+                second.isRevealed = false;
+                this.firstCard = null;
+                this.isLocked = false;
+                var conteneur = document.getElementById("jeu");
+                conteneur.innerHTML = this.display();
+                if (this.checkWin()) {
+                    alert("Bravo, tu as gagné en " + this.moves + " coups ! 🎉");
+                }
+            }, 1000);
+        }
+    }
+};
+
+Board.prototype.checkWin = function() { //Vérifie la victoire
+    var cpt = this.tiles.filter(tile => tile.isRevealed).length;
+    return cpt === 24;
+};
+
 
 var jeu = function(){
     var monPlateau = new Board();
     var conteneur = document.getElementById("jeu");
-    conteneur.innerHTML = monPlateau.display();
+    var boutonReset = document.getElementById("btn-reset");
+    var zoneScore= document.getElementById("score");
 
-    conteneur.addEventListener("click", function(event) {
+    function rafraichirJeu() {
+        conteneur.innerHTML = monPlateau.display();
+        if (zoneScore) {
+            zoneScore.textContent = "Nombre de coups : " + monPlateau.moves;
+        }
+    }
+
+    rafraichirJeu();
+
+    conteneur.addEventListener("click", function(event) {//gere le jeu
         if (event.target.tagName === "IMG") {
             var x = event.target.dataset.x;
             var y = event.target.dataset.y;
-            var tuile = monPlateau.getTile(x, y);
-            if(tuile){
-                tuile.flipTile()
-                conteneur.innerHTML = monPlateau.display();
-            }
+            
+            monPlateau.selectTile(x, y);
+            rafraichirJeu();
         }
     });
+
+    if (boutonReset) {
+        boutonReset.addEventListener("click", function() {// reset le board
+            monPlateau.reset(); 
+            rafraichirJeu();
+        });
+    }
 }
 
 document.addEventListener("DOMContentLoaded", jeu);

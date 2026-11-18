@@ -20,9 +20,6 @@
     transition: border-color 0.2s;
 }
 
-.board-ligne img:hover {
-    border-color: wheat; 
-}
 
 body {
     background-image: url('images/fond-body.png');
@@ -32,6 +29,50 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
+    flex-direction: column;
+}
+
+#jeu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#jeu img {
+    border: 3px solid wheat;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+#jeu img:hover {
+    border-color: #e74c3c;
+}
+
+#btn-reset {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #3498db; 
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#btn-reset:hover {
+    background-color: #ffcc00;
+}
+
+#btn-reset:active {
+    transform: scale(0.98);
+}
+
+#score {
+    color: #ffcc00;
 }
