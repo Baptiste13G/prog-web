@@ -73,9 +73,9 @@ Board.prototype.getTile = function(x ,y){
     return this.tiles.find(tile => tile.x === Number(x) && tile.y === Number(y));
 };
 
-Board.prototype.selectTile = function(x, y) { //retourne la tuile, vérifie avec la deuxième, si c'est les mêmes on laisse sinon on enlève
+Board.prototype.selectTile = function(x, y) {
     if (this.isLocked) return;
-    
+
     var courant = this.getTile(x, y);
     if (!courant || courant.isRevealed) return;
 
@@ -83,7 +83,7 @@ Board.prototype.selectTile = function(x, y) { //retourne la tuile, vérifie avec
 
     if (this.firstCard === null) {
         this.firstCard = courant;
-    } 
+    }
     else {
         this.moves++;
         this.isLocked = true;
@@ -94,7 +94,11 @@ Board.prototype.selectTile = function(x, y) { //retourne la tuile, vérifie avec
             this.firstCard = null;
             this.isLocked = false;
             if (this.checkWin()) {
-                alert("Bravo, tu as gagné en " + this.moves + " coups ! 🎉");
+                if (typeof this.onWin === "function") {
+                    this.onWin();
+                } else {
+                    alert("Bravo, tu as gagné en " + this.moves + " coups ! 🎉");
+                }
             }
         } else {
             setTimeout(() => {
@@ -105,7 +109,11 @@ Board.prototype.selectTile = function(x, y) { //retourne la tuile, vérifie avec
                 var conteneur = document.getElementById("jeu");
                 conteneur.innerHTML = this.display();
                 if (this.checkWin()) {
-                    alert("Bravo, tu as gagné en " + this.moves + " coups ! 🎉");
+                    if (typeof this.onWin === "function") {
+                        this.onWin();
+                    } else {
+                        alert("Bravo, tu as gagné en " + this.moves + " coups ! 🎉");
+                    }
                 }
             }, 1000);
         }
@@ -118,37 +126,135 @@ Board.prototype.checkWin = function() { //Vérifie la victoire
 };
 
 
-var jeu = function(){
+var jeu = function() {
     var monPlateau = new Board();
     var conteneur = document.getElementById("jeu");
     var boutonReset = document.getElementById("btn-reset");
-    var zoneScore= document.getElementById("score");
+    var boutonModeChrono = document.getElementById("btn-mode-chrono");
+    var boutonModeNormal = document.getElementById("btn-mode-normal");
+    var zoneScore = document.getElementById("score");
+    var zoneChrono = document.getElementById("chrono");
+
+    var DUREE_INITIALE = 120; // 2 minutes
+    var timeLeft = DUREE_INITIALE;
+    var timerId = null;
+    var isTimeUp = false;
+    var modeContreLaMontre = false;
+
+    function formaterTemps(secondes) {
+        var mins = Math.floor(secondes / 60);
+        var secs = secondes % 60;
+        return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+    }
+
+    function afficherChrono() {
+        if (!zoneChrono) return;
+        zoneChrono.style.display = modeContreLaMontre ? "block" : "none";
+        zoneChrono.textContent = "Temps restant : " + formaterTemps(timeLeft);
+    }
 
     function rafraichirJeu() {
         conteneur.innerHTML = monPlateau.display();
         if (zoneScore) {
             zoneScore.textContent = "Nombre de coups : " + monPlateau.moves;
         }
+        afficherChrono();
     }
 
+    function arreterChrono() {
+        if (timerId !== null) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+    }
+
+    function demarrerChrono() {
+        arreterChrono();
+        timeLeft = DUREE_INITIALE;
+        isTimeUp = false;
+        monPlateau.isLocked = false;
+        afficherChrono();
+
+        timerId = setInterval(function() {
+            timeLeft--;
+            afficherChrono();
+
+            if (timeLeft <= 0) {
+                timeLeft = 0;
+                isTimeUp = true;
+                arreterChrono();
+                monPlateau.isLocked = true;
+                alert("Temps écoulé ! Clique sur Rejouer pour retenter ta chance.");
+            }
+        }, 1000);
+    }
+
+    function activerModeNormal() {
+        modeContreLaMontre = false;
+        isTimeUp = false;
+        arreterChrono();
+        monPlateau.reset();
+        rafraichirJeu();
+    }
+
+    function activerModeChrono() {
+        modeContreLaMontre = true;
+        monPlateau.reset();
+        rafraichirJeu();
+        demarrerChrono();
+    }
+
+    function gererVictoire() {
+        arreterChrono();
+        monPlateau.isLocked = true;
+        rafraichirJeu();
+
+        if (modeContreLaMontre) {
+            var tempsPasse = DUREE_INITIALE - timeLeft;
+            var nom = prompt("Bravo ! Victoire en " + formaterTemps(tempsPasse) + " et " + monPlateau.moves + " coups ! Entre ton nom :");
+            if (nom && nom.trim() !== "") {
+                nom = nom.trim();
+                console.log("Score à enregistrer :", { nom: nom, temps: tempsPasse, coups: monPlateau.moves });
+            }
+        } else {
+            alert("Bravo, tu as gagné en " + monPlateau.moves + " coups ! 🎉");
+        }
+    }
+
+    monPlateau.onWin = gererVictoire;
+
+    //démarrage en mode normal
     rafraichirJeu();
 
-    conteneur.addEventListener("click", function(event) {//gere le jeu
+    if (boutonModeNormal) {
+        boutonModeNormal.addEventListener("click", activerModeNormal);
+    }
+
+    if (boutonModeChrono) {
+        boutonModeChrono.addEventListener("click", activerModeChrono);
+    }
+
+    conteneur.addEventListener("click", function(event) {
+        if (modeContreLaMontre && isTimeUp) return;
+
         if (event.target.tagName === "IMG") {
             var x = event.target.dataset.x;
             var y = event.target.dataset.y;
-            
+
             monPlateau.selectTile(x, y);
             rafraichirJeu();
         }
     });
 
     if (boutonReset) {
-        boutonReset.addEventListener("click", function() {// reset le board
-            monPlateau.reset(); 
+        boutonReset.addEventListener("click", function() {
+            monPlateau.reset();
             rafraichirJeu();
+            if (modeContreLaMontre) {
+                demarrerChrono();
+            }
         });
     }
-}
+};
 
 document.addEventListener("DOMContentLoaded", jeu);
