@@ -3,17 +3,36 @@
     <head>
         <meta charset="UTF-8">
         <link rel="stylesheet" href="style.css">
-        <script src = "script.js"></script>
+        <script src="script.js"></script>
         <title>Memory / Sae prog-web</title>
     </head>
     <body>
         <div class="modes">
-        <button id="btn-mode-normal">Mode normal</button>
-        <button id="btn-mode-chrono">Mode contre la montre (2 min)</button>
+            <button id="btn-mode-normal">Mode normal</button>
+            <button id="btn-mode-chrono">Mode contre la montre (2 min)</button>
+            <button id="btn-mode-2j">Mode 2 joueurs</button>
+            <button id="btn-mode-ia">Mode contre l'ordinateur</button>
         </div>
+
         <div id="chrono" style="display: none;">Temps restant : 02:00</div>
+        <div id="tour-info" style="display: none;"></div>
         <div id="score">Nombre de coups : 0</div>
         <button id="btn-reset">Rejouer</button>
+
         <div id="jeu"></div>
+
+        <div id="hall-of-fame">
+            <h2>Hall of Fame (Contre la montre)</h2>
+            <div class="classements">
+                <div id="top-temps">
+                    <h3>Victoires les plus rapides</h3>
+                    <ol></ol>
+                </div>
+                <div id="top-coups">
+                    <h3>Moins de tentatives</h3>
+                    <ol></ol>
+                </div>
+            </div>
+        </div>
     </body>
 </html>

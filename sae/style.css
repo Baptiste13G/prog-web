@@ -80,3 +80,47 @@ body {
 #chrono {
     color: #ffcc00;
 }
+
+#tour-info.tour-joueur {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+#tour-info.tour-ia {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+#tour-info.tour-j1 {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+#tour-info.tour-j2 {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+#hall-of-fame {
+    color: #ffcc00;
+}
+
+#hall-of-fame h2 {
+    color: #ffcc00;
+}
+
+#top-temps h3 {
+    color: #ffcc00;
+}
+
+#top-temps li strong {
+    color: #ffcc00;
+}
+
+#top-coups h3 {
+    color: #ffcc00;
+}
+
+#top-coups li strong {
+    color: #ffcc00;
+}
